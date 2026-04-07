@@ -1,0 +1,86 @@
+/* ============================================================
+   BUTTON STYLES - PRIMARY
+   ============================================================ */
+.btn-primary {
+  padding: 1rem 2rem !important;
+  background: linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.4) !important;
+  font-size: 1rem !important;
+  display: inline-block !important;
+  text-align: center !important;
+  text-decoration: none !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.8) !important;
+}
+
+.btn-primary:active {
+  transform: scale(0.95) !important;
+}
+
+/* ============================================================
+   BUTTON STYLES - SECONDARY
+   ============================================================ */
+.btn-secondary {
+  padding: 1rem 2rem !important;
+  background: transparent !important;
+  color: #22d3ee !important;
+  font-weight: 600 !important;
+  border: 2px solid #06b6d4 !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  font-size: 1rem !important;
+  display: inline-block !important;
+  text-align: center !important;
+  text-decoration: none !important;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(6, 182, 212, 0.1) !important;
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.5) !important;
+  border-color: #22d3ee !important;
+}
+
+.btn-secondary:active {
+  transform: scale(0.95) !important;
+}
+
+/* ============================================================
+   FORM INPUTS STYLING
+   ============================================================ */
+input,
+textarea,
+select {
+  background-color: rgba(20, 25, 45, 0.6) !important;
+  color: #E5E7EB !important;
+  border: 2px solid rgba(124, 58, 237, 0.3) !important;
+  border-radius: 8px !important;
+  padding: 0.75rem 1rem !important;
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  width: 100% !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(229, 231, 235, 0.5) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: rgba(124, 58, 237, 0.8) !important;
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.4) !important;
+  background-color: rgba(20, 25, 45, 0.8) !important;
+}
