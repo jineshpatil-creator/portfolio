@@ -1,105 +1,47 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Lottie from 'lottie-react';
+import animationData from '@/public/boy.json'; // download from lottiefiles
 
-export default function BackgroundParticles() {
+export default function AIAssistant() {
+  const ref = useRef(null);
+  const [color, setColor] = useState('#7C3AED');
+
+  let mouseX = 0;
+  let mouseY = 0;
+  let posX = 100;
+  let posY = 100;
+
   useEffect(() => {
-    // Create particle canvas
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    canvas.style.position = 'fixed';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
-    canvas.style.zIndex = '1';
-    canvas.style.pointerEvents = 'none';
-    canvas.style.opacity = '0.5';
-    
-    document.body.insertBefore(canvas, document.body.firstChild);
-
-    const particles = [];
-    const particleCount = 80;
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 1;
-        this.vy = (Math.random() - 0.5) * 1;
-        this.radius = Math.random() * 2 + 1;
-        this.color = Math.random() > 0.5 ? '#7C3AED' : '#06B6D4';
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0) this.x = canvas.width;
-        if (this.x > canvas.width) this.x = 0;
-        if (this.y < 0) this.y = canvas.height;
-        if (this.y > canvas.height) this.y = 0;
-      }
-
-      draw() {
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // Initialize particles
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
-    }
-
-    const drawLines = () => {
-      ctx.strokeStyle = 'rgba(124, 58, 237, 0.2)';
-      ctx.lineWidth = 1;
-
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 150) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-    };
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
 
     const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      posX += (mouseX - posX) * 0.08;
+      posY += (mouseY - posY) * 0.08;
 
-      particles.forEach((particle) => {
-        particle.update();
-        particle.draw();
-      });
+      if (ref.current) {
+        ref.current.style.transform = `translate(${posX}px, ${posY}px)`;
+      }
 
-      drawLines();
       requestAnimationFrame(animate);
     };
 
     animate();
-
-    const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      document.body.removeChild(canvas);
-    };
   }, []);
 
-  return null;
+  return (
+    <div
+      ref={ref}
+      className="fixed top-0 left-0 w-24 h-24 z-50 pointer-events-auto"
+      onMouseEnter={() => setColor('#06B6D4')}
+      onMouseLeave={() => setColor('#7C3AED')}
+      onClick={() => alert('Hi! I am your AI assistant 🤖')}
+      style={{ filter: `drop-shadow(0 0 15px ${color})` }}
+    >
+      <Lottie animationData={animationData} loop />
+    </div>
+  );
 }
