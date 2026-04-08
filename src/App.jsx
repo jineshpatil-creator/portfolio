@@ -26,4 +26,16 @@ export default function App() {
       <Footer />
     </div>
   )
+} import BackgroundParticles from './components/BackgroundParticles';
+import AIAssistant from './components/AIAssistant';
+
+function App() {
+  return (
+    <>
+      <BackgroundParticles />
+      <AIAssistant />
+    </>
+  );
 }
+
+export default App;
