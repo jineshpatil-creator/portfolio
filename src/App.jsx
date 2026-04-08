@@ -10,12 +10,14 @@ import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
 import BackgroundParticles from './components/BackgroundParticles'
 import CursorGlow from './components/CursorGlow'
+import AIAssistant from './components/AIAssistant'
 
 export default function App() {
   return (
     <div className="bg-[#0B0F1A] text-white overflow-x-hidden">
       <BackgroundParticles />
       <CursorGlow />
+      <AIAssistant />
       <Navbar />
       <HeroSection />
       <AboutSection />
