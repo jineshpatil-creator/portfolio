@@ -1,86 +1,292 @@
-/* ============================================================
-   BUTTON STYLES - PRIMARY
-   ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #020617;
+  color: white;
+}
+
+/* BACKGROUND GLOW */
+.bg-blur {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(circle at 20% 30%, #00f0ff22, transparent),
+              radial-gradient(circle at 80% 70%, #7c3aed22, transparent);
+  filter: blur(100px);
+}
+
+/* NAVBAR */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 60px;
+  position: relative;
+  z-index: 100;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #aaa;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #00f0ff;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 140px 20px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: 52px;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+}
+
+.hero p {
+  margin-top: 20px;
+  color: #aaa;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* BUTTONS */
+.buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
 .btn-primary {
-  padding: 1rem 2rem !important;
-  background: linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%) !important;
-  color: white !important;
-  font-weight: 600 !important;
-  border-radius: 8px !important;
-  border: none !important;
-  cursor: pointer !important;
-  transition: all 0.3s ease !important;
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.4) !important;
-  font-size: 1rem !important;
-  display: inline-block !important;
-  text-align: center !important;
-  text-decoration: none !important;
+  background: linear-gradient(135deg, #00f0ff, #7c3aed);
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 0 40px rgba(124, 58, 237, 0.8) !important;
+  transform: translateY(-5px) scale(1.05);
 }
 
-.btn-primary:active {
-  transform: scale(0.95) !important;
+.btn-glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 14px 28px;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
 }
 
-/* ============================================================
-   BUTTON STYLES - SECONDARY
-   ============================================================ */
-.btn-secondary {
-  padding: 1rem 2rem !important;
-  background: transparent !important;
-  color: #22d3ee !important;
-  font-weight: 600 !important;
-  border: 2px solid #06b6d4 !important;
-  border-radius: 8px !important;
-  cursor: pointer !important;
-  transition: all 0.3s ease !important;
-  font-size: 1rem !important;
-  display: inline-block !important;
-  text-align: center !important;
-  text-decoration: none !important;
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #00f0ff;
+  transform: translateY(-5px) scale(1.05);
 }
 
-.btn-secondary:hover {
-  background-color: rgba(6, 182, 212, 0.1) !important;
-  box-shadow: 0 0 30px rgba(6, 182, 212, 0.5) !important;
-  border-color: #22d3ee !important;
+/* PROJECTS */
+.projects {
+  padding: 80px 20px;
+  text-align: center;
 }
 
-.btn-secondary:active {
-  transform: scale(0.95) !important;
+.projects h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
 }
 
-/* ============================================================
-   FORM INPUTS STYLING
-   ============================================================ */
-input,
-textarea,
-select {
-  background-color: rgba(20, 25, 45, 0.6) !important;
-  color: #E5E7EB !important;
-  border: 2px solid rgba(124, 58, 237, 0.3) !important;
-  border-radius: 8px !important;
-  padding: 0.75rem 1rem !important;
-  font-family: inherit !important;
-  font-size: 1rem !important;
-  transition: all 0.3s ease !important;
-  width: 100% !important;
+.grid {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 40px;
 }
 
-input::placeholder,
-textarea::placeholder {
-  color: rgba(229, 231, 235, 0.5) !important;
+.card {
+  width: 280px;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  text-align: left;
 }
 
-input:focus,
-textarea:focus,
-select:focus {
-  outline: none !important;
-  border-color: rgba(124, 58, 237, 0.8) !important;
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.4) !important;
-  background-color: rgba(20, 25, 45, 0.8) !important;
+.card h3 {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.card span {
+  display: block;
+  font-size: 12px;
+  color: #00f0ff;
+  margin-top: 15px;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(124, 58, 237, 0.4);
+  border-color: #00f0ff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* SKILLS */
+.skills {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.skills h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.skill-card {
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.skill-card:hover {
+  scale: 1.1;
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+  border-color: #00f0ff;
+}
+
+/* TIMELINE */
+.timeline {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.timeline h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.timeline-container {
+  position: relative;
+  margin-top: 40px;
+  border-left: 2px solid #00f0ff;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.timeline-item {
+  position: relative;
+  margin: 30px 0;
+  padding-left: 30px;
+  text-align: left;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -10px;
+  top: 5px;
+  width: 15px;
+  height: 15px;
+  background: #00f0ff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #00f0ff;
+}
+
+.timeline-content h3 {
+  font-size: 14px;
+  color: #00f0ff;
+  margin: 0 0 5px 0;
+  font-weight: 600;
+}
+
+.timeline-content h4 {
+  font-size: 18px;
+  margin: 5px 0 10px 0;
+  font-weight: 700;
+}
+
+.timeline-content p {
+  color: #aaa;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* CONTACT */
+.contact {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.contact h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.contact p {
+  font-size: 18px;
+  color: #aaa;
+}
+
+/* CURSOR */
+.cursor {
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, #00f0ff, #7c3aed);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
 }

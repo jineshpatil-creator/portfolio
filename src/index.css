@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,8 +7,6 @@
 /* ============================================================
    GLOBAL STYLES & SETUP
    ============================================================ */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700&display=swap');
 
 * {
   margin: 0;
@@ -20,10 +20,73 @@ html {
 }
 
 body {
-  background-color: #0B0F1A;
-  color: #E5E7EB;
+  margin: 0;
   overflow-x: hidden;
+  background: #020617;
+  color: #E5E7EB;
   line-height: 1.6;
+  cursor: none;
+}
+
+.code-container,
+.code-overlay,
+.typing-animation {
+  display: none !important;
+}
+
+/* ============================================================
+   CARD STYLES
+   ============================================================ */
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 20px;
+  transition: 0.3s;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: #00f0ff;
+}
+
+/* ============================================================
+   INTERACTIVE EFFECTS
+   ============================================================ */
+
+.particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #38bdf8;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+#blobCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.magnetic-element {
+  transition: transform 0.3s ease;
+}
+
+.hero-section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, #020617, #0f172a);
+  color: white;
+  perspective: 1000px;
 }
 
 /* ============================================================
@@ -404,4 +467,144 @@ pre code {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ============================================================
+   QA BACKGROUND STYLES
+   ============================================================ */
+
+.qa-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: #020617;
+  overflow: hidden;
+  font-family: monospace;
+}
+
+.log {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 14px;
+  opacity: 0.8;
+  animation: moveUp linear infinite;
+}
+
+.pass { color: #22c55e; }   /* green */
+.fail { color: #ef4444; }   /* red */
+.api { color: #38bdf8; }    /* blue */
+.info { color: #a78bfa; }   /* purple */
+
+@keyframes moveUp {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-10vh);
+  }
+}
+
+.code-bg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  font-family: monospace;
+  font-size: 16px;
+  color: #38bdf8;
+  max-width: 600px;
+  white-space: pre-wrap;
+}
+
+.qa-system {
+  display: flex;
+  justify-content: space-around;
+  padding: 40px;
+  color: white;
+  z-index: 2;
+  position: relative;
+}
+
+.test-runner, .dashboard, .pipeline {
+  width: 30%;
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+/* Logs */
+#testLogs {
+  height: 200px;
+  overflow: hidden;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.log-pass { color: #22c55e; }
+.log-fail { color: #ef4444; }
+.log-run { color: #38bdf8; }
+
+/* Dashboard */
+.circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 5px solid #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  font-size: 24px;
+}
+
+.bars {
+  margin-top: 20px;
+}
+
+.bar {
+  height: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+}
+
+.pass { background: #22c55e; width: 0%; }
+.fail { background: #ef4444; width: 0%; }
+
+/* Pipeline */
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.stage {
+  padding: 10px;
+  border-radius: 10px;
+  background: #1e293b;
+  text-align: center;
+  opacity: 0.5;
+  transition: 0.5s;
+}
+
+.stage.active {
+  background: #38bdf8;
+  opacity: 1;
+}
+
+/* API Canvas */
+#apiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
 }

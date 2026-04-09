@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import MagneticElement from './MagneticElement';
+
 
 export default function AboutSection() {
   const stats = [
@@ -140,43 +142,44 @@ export default function AboutSection() {
             }}
           >
             {stats.map((stat, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ y: -5, boxShadow: '0 0 30px rgba(124, 58, 237, 0.3)' }}
-                style={{
-                  padding: '30px',
-                  background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1))',
-                  border: '1px solid rgba(124, 58, 237, 0.3)',
-                  borderRadius: '12px',
-                  backdropFilter: 'blur(10px)',
-                  transition: 'all 0.3s ease',
-                  cursor: 'pointer'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(124, 58, 237, 0.6)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(124, 58, 237, 0.3)';
-                }}
-              >
-                <div style={{
-                  fontSize: '3rem',
-                  fontWeight: 900,
-                  background: 'linear-gradient(135deg, #a78bfa 0%, #22d3ee 100%)',
-                  backgroundClip: 'text',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  marginBottom: '8px'
-                }}>
-                  {stat.number}
-                </div>
-                <div style={{
-                  fontSize: '1rem',
-                  color: '#9ca3af'
-                }}>
-                  {stat.label}
-                </div>
-              </motion.div>
+              <MagneticElement key={idx}>
+                <motion.div
+                  whileHover={{ y: -5, boxShadow: '0 0 30px rgba(124, 58, 237, 0.3)' }}
+                  style={{
+                    padding: '30px',
+                    background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1))',
+                    border: '1px solid rgba(124, 58, 237, 0.3)',
+                    borderRadius: '12px',
+                    backdropFilter: 'blur(10px)',
+                    transition: 'all 0.3s ease',
+                    cursor: 'pointer'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(124, 58, 237, 0.6)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(124, 58, 237, 0.3)';
+                  }}
+                >
+                  <div style={{
+                    fontSize: '3rem',
+                    fontWeight: 900,
+                    background: 'linear-gradient(135deg, #a78bfa 0%, #22d3ee 100%)',
+                    backgroundClip: 'text',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    marginBottom: '8px'
+                  }}>
+                    {stat.number}
+                  </div>
+                  <div style={{
+                    fontSize: '1rem',
+                    color: '#9ca3af'
+                  }}>
+                    {stat.label}
+                  </div>
+                </motion.div>
+              </MagneticElement>
             ))}
 
             {/* Quote Card */}

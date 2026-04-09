@@ -1,105 +1,87 @@
 'use client';
-import { useEffect } from 'react';
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Points, PointMaterial, OrbitControls } from "@react-three/drei";
+import { useRef, useState } from "react";
+import * as THREE from "three";
+
+function AnimatedParticles() {
+  const pointsRef = useRef();
+  const [particles] = useState(() => {
+    const count = 2000;
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 20;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+
+      colors[i * 3] = Math.random() * 0.5 + 0.5; // R
+      colors[i * 3 + 1] = Math.random() * 0.5 + 0.5; // G
+      colors[i * 3 + 2] = 1; // B - cyan/blue tint
+    }
+
+    return { positions, colors };
+  });
+
+  useFrame(() => {
+    if (pointsRef.current) {
+      pointsRef.current.rotation.x += 0.001;
+      pointsRef.current.rotation.y += 0.002;
+    }
+  });
+
+  return (
+    <Points ref={pointsRef}>
+      <bufferGeometry>
+        <bufferAttribute
+          attach="attributes-position"
+          count={particles.positions.length / 3}
+          array={particles.positions}
+          itemSize={3}
+        />
+        <bufferAttribute
+          attach="attributes-color"
+          count={particles.colors.length / 3}
+          array={particles.colors}
+          itemSize={3}
+        />
+      </bufferGeometry>
+      <PointMaterial
+        size={0.02}
+        vertexColors
+        transparent
+        opacity={0.8}
+        sizeAttenuation
+      />
+    </Points>
+  );
+}
 
 export default function BackgroundParticles() {
-  useEffect(() => {
-    // Create particle canvas
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    canvas.style.position = 'fixed';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
-    canvas.style.zIndex = '1';
-    canvas.style.pointerEvents = 'none';
-    canvas.style.opacity = '0.5';
-    
-    document.body.insertBefore(canvas, document.body.firstChild);
+  return (
+    <Canvas
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        zIndex: -1,
+        height: "100vh",
+        width: "100vw"
+      }}
+      camera={{ position: [0, 0, 5], fov: 75 }}
+    >
+      <ambientLight intensity={0.3} />
+      <pointLight position={[10, 10, 10]} intensity={0.5} />
 
-    const particles = [];
-    const particleCount = 80;
+      <AnimatedParticles />
 
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 1;
-        this.vy = (Math.random() - 0.5) * 1;
-        this.radius = Math.random() * 2 + 1;
-        this.color = Math.random() > 0.5 ? '#7C3AED' : '#06B6D4';
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0) this.x = canvas.width;
-        if (this.x > canvas.width) this.x = 0;
-        if (this.y < 0) this.y = canvas.height;
-        if (this.y > canvas.height) this.y = 0;
-      }
-
-      draw() {
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // Initialize particles
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
-    }
-
-    const drawLines = () => {
-      ctx.strokeStyle = 'rgba(124, 58, 237, 0.2)';
-      ctx.lineWidth = 1;
-
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 150) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-    };
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach((particle) => {
-        particle.update();
-        particle.draw();
-      });
-
-      drawLines();
-      requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      document.body.removeChild(canvas);
-    };
-  }, []);
-
-  return null;
+      <OrbitControls
+        enableZoom={false}
+        autoRotate
+        autoRotateSpeed={0.5}
+        enablePan={false}
+      />
+    </Canvas>
+  );
 }
